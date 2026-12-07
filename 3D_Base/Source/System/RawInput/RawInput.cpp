@@ -249,21 +249,21 @@ void RawInput::upd()
     MouseHOILLNow = 0;
     MouseMovement = { 0,0 };
 
-    // 1 にするとコンソールを表示、0 にすると表示しない
-#define USE_CONSOLE 0
-
-    FILE* pFile = nullptr;
-#if USE_CONSOLE
-    AllocConsole();
-    // stdout / stderr を新しく作成したコンソールにリダイレクト
-    freopen_s(&pFile, "CONOUT$", "w", stdout);
-    freopen_s(&pFile, "CONOUT$", "w", stderr);
-    // コンソールの出力文字コードを UTF-8 に変更する
-    SetConsoleOutputCP(65001);
-#else
-    // コンソールなし：出力は捨てる（cout / printf を呼んでも落ちない）
-    freopen_s(&pFile, "NUL", "w", stdout);
-    freopen_s(&pFile, "NUL", "w", stderr);
-#endif
-    std::cout.clear();   // 念のためエラー状態を解除
+//    // 1 にするとコンソールを表示、0 にすると表示しない
+//#define USE_CONSOLE 0
+//
+//    FILE* pFile = nullptr;
+//#if USE_CONSOLE
+//    AllocConsole();
+//    // stdout / stderr を新しく作成したコンソールにリダイレクト
+//    freopen_s(&pFile, "CONOUT$", "w", stdout);
+//    freopen_s(&pFile, "CONOUT$", "w", stderr);
+//    // コンソールの出力文字コードを UTF-8 に変更する
+//    SetConsoleOutputCP(65001);
+//#else
+//    // コンソールなし：出力は捨てる（cout / printf を呼んでも落ちない）
+//    freopen_s(&pFile, "NUL", "w", stdout);
+//    freopen_s(&pFile, "NUL", "w", stderr);
+//#endif
+//    std::cout.clear();   // 念のためエラー状態を解除
 }

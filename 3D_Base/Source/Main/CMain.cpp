@@ -18,7 +18,8 @@
 //=================================================
 const TCHAR WND_TITLE[] = _T( "お先にいただきます！" );
 const TCHAR APP_NAME[]	= _T( "お先にいただきます！" );
-
+// 1 にするとコンソールを表示、0 にすると表示しない
+#define USE_CONSOLE 0
 
 /********************************************************************************
 *	メインクラス.
@@ -43,8 +44,7 @@ CMain::CMain()
 	Gdiplus::GdiplusStartup(&gdiplusToken, &gdiplusStartupInput, nullptr);
 
 
-	// 1 にするとコンソールを表示、0 にすると表示しない
-#define USE_CONSOLE 0
+
 
 	FILE* pFile = nullptr;
 #if USE_CONSOLE
