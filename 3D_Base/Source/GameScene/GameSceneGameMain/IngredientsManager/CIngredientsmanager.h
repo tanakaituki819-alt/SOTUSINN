@@ -9,6 +9,8 @@ class CIngredientsmanager
 {
 private:
 	std::string filePath = "Data/YASAIDate.Date";
+	static constexpr float GuaranteedMinimumRareInterval = 15.0f*60.0f;	//最低保証レア食材が出るまでの間隔時間
+
 public:
 	CIngredientsmanager();
 	~CIngredientsmanager();
@@ -29,16 +31,25 @@ private:
 	void SAVE();
 
 	void IngredientsStetoLoad(int i, CStaticObjMesh* adoresu);//野菜ステートの読み込み
+
+	bool isWeight(const std::vector<float>& weights)const;//重みの確認
+private:
 	IngredientsSetting IngredientsSetting[static_cast<int>(Ingredients::MAX)];//野菜の設定
 	std::vector<CIngredients*> m_pIngredients;
 
 	CNabe* Nabe;
 
 	std::mt19937 gen;
-	std::discrete_distribution<int> Normaldist;
-	std::discrete_distribution<int> Raredist;
+	std::discrete_distribution<int> Normaldist;//普通の食材の確率分布
+	std::discrete_distribution<int> Raredist;//レア食材の確率分布
 
-	std::discrete_distribution<int> Gacha;
+	std::discrete_distribution<int> Gacha;//ガチャの確率分布
+
+	std::vector<float> GuaranteedMinimumRare;//レア確率の最低保証(出したやつが０になる)
+	std::discrete_distribution<int> GuaranteedMinimumRaredist;//保証レア食材の確率分布
+	float GuaranteedMinimumRareTime = 0;//保証レア確率のタイマー
+	std::vector<int> GuaranteedMinimumRareIndices;//保証レア食材の出現待機列
+
 	float TimuC;
 	bool StartSettingis;//開始時の配置中
 	float IngredientsSettingTimu;

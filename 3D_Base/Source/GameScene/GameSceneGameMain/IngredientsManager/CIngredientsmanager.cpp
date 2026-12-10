@@ -58,6 +58,7 @@ CIngredientsmanager::CIngredientsmanager()
 	std::vector<float> m_Rarebility;
 	
 	for (int i = 0;i < static_cast<int> (Ingredients::MAX);i++) {
+		//普通
 		if (i == static_cast<int>(Ingredients::KANI) ||
 			i == static_cast<int>(Ingredients::KUMANOTE) ||
 			i == static_cast<int>(Ingredients::SAKANA) ||
@@ -69,7 +70,7 @@ CIngredientsmanager::CIngredientsmanager()
 		else {
 			m_Normalbability.push_back(IngredientsSetting[i].probability);
 		}
-
+		//レア役
 		if (i== static_cast<int>(Ingredients::KANI)||
 			i == static_cast<int>(Ingredients::KUMANOTE) ||
 			i == static_cast<int>(Ingredients::SAKANA) ||
@@ -81,8 +82,24 @@ CIngredientsmanager::CIngredientsmanager()
 		else {
 			m_Rarebility.push_back(0);
 		}
+
+		//保証レア
+		if (i == static_cast<int>(Ingredients::KANI) ||
+			i == static_cast<int>(Ingredients::KUMANOTE) ||
+			i == static_cast<int>(Ingredients::SAKANA) ||
+			i == static_cast<int>(Ingredients::ROBUSTER) ||
+			i == static_cast<int>(Ingredients::TAI)
+			) {
+			GuaranteedMinimumRare.push_back(IngredientsSetting[i].probability);
+		}
+		else {
+			GuaranteedMinimumRare.push_back(0);
+		}	
 	}
+
+
 	std::vector<float> m_Gatya = {5.0f,95.f };//レア確率５
+	//std::vector<float> m_Gatya = { 0.0f,95.f };//レア確率５
 
 	//  離散分布（偏りのある分布）を作成(distに入る)
 	Normaldist = std::discrete_distribution(m_Normalbability.begin(), m_Normalbability.end());
@@ -107,6 +124,20 @@ CIngredientsmanager::~CIngredientsmanager()
 void CIngredientsmanager::Update()
 {
 	TimuC++;
+	if (!StartSettingis) {
+		GuaranteedMinimumRareTime++;
+	}
+	if (GuaranteedMinimumRareTime> GuaranteedMinimumRareInterval) {
+		GuaranteedMinimumRareTime = 0;
+		if(isWeight(GuaranteedMinimumRare))
+		{
+			GuaranteedMinimumRaredist = std::discrete_distribution(GuaranteedMinimumRare.begin(), GuaranteedMinimumRare.end());
+			int index = GuaranteedMinimumRaredist(gen);//保証レア食材の確率分布から食材を選ぶ
+			GuaranteedMinimumRareIndices.push_back(index);
+			GuaranteedMinimumRare[index] = 0;//出したやつの確率を０にする
+		}
+
+	}
 
 	if (gameTimu >0) {
 		if (StartSettingis) {
@@ -210,21 +241,32 @@ void CIngredientsmanager::Create()
 		return;
 	}
 	int index;
-	if (StartSettingis) {
-
-
-		index = Normaldist(gen);//最初の配置ならレア役が出ない
+	if (GuaranteedMinimumRareIndices.size() > 0) {
+		//保証レアがある場合は保証レアを出す
+		index = GuaranteedMinimumRareIndices[0];
+		GuaranteedMinimumRareIndices.erase(GuaranteedMinimumRareIndices.begin());//先頭を削除
+		RareIngredients = true;
 	}
 	else {
-		if (Gacha(gen)==0) {//レアなら０
-			index = Raredist(gen); 
-			RareIngredients = true;
+		if (StartSettingis) {
+
+
+			index = Normaldist(gen);//最初の配置ならレア役が出ない
 		}
 		else {
-			index = Normaldist(gen); // 確率に基づいたインデックスが返る
+			if (Gacha(gen) == 0) {//レアなら０
+				index = Raredist(gen);
+				RareIngredients = true;
+
+				GuaranteedMinimumRare[index] = 0;//出したやつの確率を０にする
+			}
+			else {
+				index = Normaldist(gen); // 確率に基づいたインデックスが返る
+			}
+
 		}
-		
-	} 
+	}
+
 
 	int R = 5;
 	float NABE = 4*1.2;
@@ -246,7 +288,7 @@ void CIngredientsmanager::Create()
 	now->SetPosition({ static_cast<float>(x) *(NABE/ static_cast<float>(R-1))- NABE/2.0f ,5,static_cast<float>(z) * (NABE / static_cast<float>(R-1))- NABE/2.0f });
 	now->SetIngredients(IngredientsSetting, index);
 
-		now->RareIngredientsEffect(RareIngredients);
+	now->RareIngredientsEffect(RareIngredients);
 
 
 	m_pIngredients.push_back(now);
@@ -386,3 +428,10 @@ void CIngredientsmanager::IngredientsStetoLoad(int i, CStaticObjMesh* adoresu)
 
 
 }
+
+bool CIngredientsmanager::isWeight(const std::vector<float>& weights) const
+{
+	return  !(std::accumulate(weights.begin(), weights.end(), 0.0f) == 0);
+}
+
+
