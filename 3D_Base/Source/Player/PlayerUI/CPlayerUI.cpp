@@ -100,7 +100,13 @@ void CPlayerUI::Draw(int Score, int status)
 		
 		float MaxSize = 3.0f;	//最大の倍率
 		float Size = 1.0f + (MaxSize - 1.0f) * 2.0f * (0.5f - std::abs((BIGTIME / MBIGTIME) - 0.5f));
-		Digit0_9->SetPatternNo(0, N + DecimalPoint);
+		if (EndTimer) {
+			Digit0_9->SetPatternNo(1, 1);
+		}
+		else {
+			Digit0_9->SetPatternNo(0, N + DecimalPoint);
+		}
+	
 		Digit0_9->SetPosition(m_Position.x + NoSize * i + NoSize / 2, m_Position.y + UIH / 2 + NoSize / 2, 0);
 		Digit0_9->SetScale((NoSize)*Size, (NoSize * 1.5)*Size, 0);
 		Digit0_9->Draw();

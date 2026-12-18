@@ -89,6 +89,8 @@ public:
 	void SetIngredientsGetEffectManager(IngredientsGetEffectManager* IngredientsGetEffectManager) {
 		m_IngredientsGetEffectManager = IngredientsGetEffectManager;
 	}
+
+	void EndTimer() { P_UI->Endtimer(); }
 private:
 	//回収
 	void UpdateLowerChopsticks();	//お箸を下ろす処理(具材をつかむまで、一定時間下げる).
