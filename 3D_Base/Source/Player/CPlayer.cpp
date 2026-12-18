@@ -291,6 +291,17 @@ void CPlayer::GetIngredients(CIngredients* YASAI)
 {
 	my_list.push_back(YASAI->GetIngredientsNo());
 	Score += YASAI->GetScore();
+	P_UI->addScore();
+	SoundHandleX H = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::ScoreAcquisition);
+	//スコアが30以上なら、高いボイスを流す.
+	if (30<= YASAI->GetScore()) {
+		XAudio2::GetInstance()->SetSoundVolume(H, 5.0f);
+	}
+	else {
+		XAudio2::GetInstance()->SetSoundVolume(H, 2.0f);
+	}
+
+
 	//スコアを上限で止める.
 	if (Score > SCORE_MAX)
 	{

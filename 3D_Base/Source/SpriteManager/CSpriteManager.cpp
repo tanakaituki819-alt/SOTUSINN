@@ -195,7 +195,10 @@ void CSpriteManager::Load2D()
 	Img_List.push_back({ static_cast<int>(enImagList::Img_Fad),				_T("Data\\Texture\\IMG_Fad.png"),			{ {1, 1, 1}, {1280, 720}, {1280, 720} } });
 	Img_List.push_back({ static_cast<int>(enImagList::IMG_Shutter),			_T("Data\\Texture\\IMG_Shutter.png"),		{ {1, 1, 1}, {1280, 720}, {1280, 720} } });
 
-	Img_List.push_back({ static_cast<int>(enImagList::Digit0_9), _T("Data\\Texture\\Digit0_9.png"), { {1, 1, 1}, {11, 1}, {1, 1} } });
+	//Img_List.push_back({ static_cast<int>(enImagList::Digit0_9), _T("Data\\Texture\\Digit0_9.png"), { {1, 1, 1}, {11, 1}, {1, 1} } });
+	Img_List.push_back({ static_cast<int>(enImagList::Digit0_9), _T("Data\\Texture\\Number0_9.png"), { {1, 1, 1}, {2, 10}, {1, 1} } });
+
+	
 
 	//プレイヤーフォント.																									//初期サイズ、元画像サイズ、切り取りサイズ.
 	Img_List.push_back({ static_cast<int>(enImagList::Img_Playerfont),		_T("Data\\Texture\\Playerfont.png"),		{ {1, 1, 1}, {196, 184}, {196, 184 / 4 } } });	

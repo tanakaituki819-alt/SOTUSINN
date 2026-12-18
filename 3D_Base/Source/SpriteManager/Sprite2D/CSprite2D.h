@@ -85,7 +85,7 @@ public:
 	void SetAlpha(float alpha) { m_Alpha = alpha; }
 
 	//パターン番号(マス目)を設定.
-	void SetPatternNo(SHORT x, SHORT y)
+	void SetPatternNo(float x, float y)
 	{
 		m_PatternNo.x = x;
 		m_PatternNo.y = y;
@@ -130,7 +130,7 @@ private:
 	float			m_Alpha;	//α値(0:透明、1:完全不透明).
 
 	SPRITE_STATE	m_SpriteState;	//スプライト情報.
-	POINTS			m_PatternNo;	//パターン番号(マス目).
+	D3DXVECTOR2		m_PatternNo;	//パターン番号(マス目).
 	POINTS			m_PatternMax;	//最大パターン(マスの最大値).
 
 	bool isCOLOR;

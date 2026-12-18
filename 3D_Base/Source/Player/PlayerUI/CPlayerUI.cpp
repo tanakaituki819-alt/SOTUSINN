@@ -34,7 +34,13 @@ CPlayerUI::~CPlayerUI()
 
 void CPlayerUI::Draw(int Score, int status)
 {
+	if (0<BIGTIME){
+		BIGTIME--;
+	}
+
+
 	int x=0, y=0;
+
 	//各プレイヤーのUIpos
 	switch (PlayerNo)
 	{
@@ -64,22 +70,47 @@ void CPlayerUI::Draw(int Score, int status)
 	Playerfont->SetPatternNo(0, PlayerNo);
 	Playerfont->Draw();
 
-	int S = Score;
+
+	if (NowScore < Score) {
+		NowScore += 30.0 / 60.0;
+		if (NowScore > Score) {
+			NowScore = Score;
+		}
+	}
+
+	float S = NowScore;
 	
 	if (S > 999) {
 		S = 999;
 	}
 
-	int M = 100;
-	for (int i = 0;i < 3;i++) {
-	
-		Digit0_9->SetPatternNo(static_cast<int>(S / M), 0);
-		Digit0_9->SetPosition(m_Position.x+ NoSize*i, m_Position.y+UIH/3, 0);
+	Digit0_9->GetSprite()->SetTopleftreferenceis(false);
+
+	float M = 1;					//1の位から始める
+	float DecimalPoint = 0;
+	for (int i = 2; i >= 0; i--) {	//1 10 100
+		float No = S / M;
+		int N = static_cast<int>(No) % 10;
+		float Frac = No - static_cast<int>(No);		//小数部分
+
+		if (i == 2) {
+			DecimalPoint = Frac;					//1の位は小数のまま回る
+		}
+		
+		float Size = 1.0f + 0.5f - std::abs((BIGTIME / MBIGTIME) - 0.5f);  // 最大1.5倍
+		Digit0_9->SetPatternNo(0, N + DecimalPoint);
+		Digit0_9->SetPosition(m_Position.x + NoSize * i + NoSize / 2, m_Position.y + UIH / 2 + NoSize / 2, 0);
+		Digit0_9->SetScale((NoSize)*Size, (NoSize * 1.5)*Size, 0);
 		Digit0_9->Draw();
-		S -= static_cast<int>(S / M) * M;
-		M /= 10;
+
+		if (N != 9) {
+			DecimalPoint = 0;		//9じゃなければ上の位は回らない
+		}
+		M *= 10.0;
 	}
-	Digit0_9->SetPatternNo(10, 0);
+	Digit0_9->GetSprite()->SetTopleftreferenceis(true);
+	Digit0_9->SetScale(NoSize, NoSize * 1.5, 0);
+	Digit0_9->SetPatternNo(1, 0);
 	Digit0_9->SetPosition(m_Position.x + NoSize * 3, m_Position.y + UIH / 3, 0);
 	Digit0_9->Draw();
 

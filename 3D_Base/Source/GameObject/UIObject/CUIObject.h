@@ -28,8 +28,10 @@ public:
 	void DetachSprite(){
 		m_pSprite = nullptr;
 	}
+	CSprite2D* GetSprite() { return m_pSprite; }
+
 	//パターン番号を設定.
-	void SetPatternNo(SHORT x, SHORT y) {
+	void SetPatternNo(float x, float y) {
 		m_PatternNo.x = x;
 		m_PatternNo.y = y;
 	}
@@ -43,5 +45,5 @@ protected:
 protected:
 	
 	
-	POINTS		m_PatternNo;	//パターン番号(マス目).
+	D3DXVECTOR2		m_PatternNo;	//パターン番号(マス目).
 };

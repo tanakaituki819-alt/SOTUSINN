@@ -8,15 +8,17 @@ private:
 	static constexpr int UIH = 95;
 	static constexpr int UIW = 255;
 	static constexpr int NoSize = 40;
+	static constexpr int MBIGTIME = 60*0.5;
 public:
 	CPlayerUI();
 	~CPlayerUI();
-
+	
 	void SetPlayerNo(int No) { PlayerNo = No; }
 	void Draw(int Score, int status);
 	D3DXVECTOR2 GetPosition() { return m_Position; }
 	float GetUIW() { return UIW; }
 	float GetUIH() { return UIH; }
+	void addScore() { if (BIGTIME==0) { BIGTIME = MBIGTIME; } }
 private:
 	CUIObject* Playericon;
 	CUIObject* PlayerBackground;
@@ -24,5 +26,7 @@ private:
 	CUIObject* Digit0_9;
 	int PlayerNo;
 	D3DXVECTOR2 m_Position;
+	 float NowScore=0;
+	 float BIGTIME = 0;
 };
 
