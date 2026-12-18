@@ -180,6 +180,8 @@ void CGameSceneGameMain::Update()
 		if (m_SceneChangeTimer >= 60 * 4) {
 			XAudio2::GetInstance()->AllStopSE();
 			SenenChang(enScene::WinnnerResult, CSceneChange::TransitionType::FUSUMA, 90, 180,60);
+			SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Husumaclose, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+			XAudio2::GetInstance()->SetSoundVolume(SEHandle, 10.f);
 		}
 	}
 	//ゲームタイマーが0秒になった.
@@ -200,6 +202,9 @@ void CGameSceneGameMain::Update()
 		//リザルトで使う結果を保存.
 		CResultDataManager::GetInstance()->CaptureFromPlayers(m_pPlayer);
 		SenenChang(enScene::WinnnerResult, CSceneChange::TransitionType::FUSUMA, 30, 120);
+		SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Husuma, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+		XAudio2::GetInstance()->SetSoundVolume(SEHandle, 10.f);
+
 	}
 	m_pTimer->Update();
 	

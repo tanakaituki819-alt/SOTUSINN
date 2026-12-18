@@ -101,7 +101,9 @@ void CGameScenePlayerSetup::ChangeToGameMain()
 void CGameScenePlayerSetup::ChangeToTitle()
 {
 	m_IsSceneChanging = true;
-	SenenChang(enScene::Title, CSceneChange::TransitionType::FUSUMA, 60, 120, 120);
+	SenenChang(enScene::Title, CSceneChange::TransitionType::FUSUMA, 50, 70, 120);
+	SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Husumaclose, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+	XAudio2::GetInstance()->SetSoundVolume(SEHandle, 10.f);
 	XAudio2::GetInstance()->AllStopBGM();
 }
 

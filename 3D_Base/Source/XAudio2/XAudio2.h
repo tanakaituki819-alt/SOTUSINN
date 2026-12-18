@@ -117,6 +117,7 @@ public:
 		Husuma,			//襖の開閉音.
 		Start,			//ゲームスタート音.
 		Collecting,		//食材を回収する音.
+		Husumaclose,	//ふすまを閉める音.
 		MAX,
 	};
 	static XAudio2* GetInstance()
