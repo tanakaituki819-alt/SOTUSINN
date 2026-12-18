@@ -95,6 +95,7 @@ void CPlayerUI::Draw(int Score, int status)
 
 		if (i == 2) {
 			DecimalPoint = Frac;					//1の位は小数のまま回る
+			
 		}
 		
 		float MaxSize = 3.0f;	//最大の倍率
@@ -106,9 +107,12 @@ void CPlayerUI::Draw(int Score, int status)
 
 		if (N != 9) {
 			DecimalPoint = 0;		//9じゃなければ上の位は回らない
+
 		}
 		M *= 10.0;
 	}
+
+
 	Digit0_9->GetSprite()->SetTopleftreferenceis(true);
 	Digit0_9->SetScale(NoSize, NoSize * 1.5, 0);
 	Digit0_9->SetPatternNo(1, 0);
