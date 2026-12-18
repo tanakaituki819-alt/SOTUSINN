@@ -502,7 +502,7 @@ void CWinnerResultUI::DrawNumber(int Score, float PosX, float PosY, float W, flo
 	while (M > 0)
 	{
 		Number_Img->SetPosition(D3DXVECTOR3(X, PosY, 0.f));
-		Number_Img->SetPatternNo(static_cast<SHORT>(S / M), 0);
+		Number_Img->SetPatternNo(0, static_cast<SHORT>(S / M));
 		Number_Img->Render();
 
 		S -= (S / M) * M;
@@ -512,6 +512,6 @@ void CWinnerResultUI::DrawNumber(int Score, float PosX, float PosY, float W, flo
 
 	//点.
 	Number_Img->SetPosition(D3DXVECTOR3(X, PosY, 0.f));
-	Number_Img->SetPatternNo(10, 0);
+	Number_Img->SetPatternNo(0, 1);
 	Number_Img->Render();
 }

@@ -419,7 +419,7 @@ void CButtonMashBattleUI::RenderCountdownNumber(const BattleSlot& Slot)
 
 	//対戦者名の下段に、ゲージの高さに合わせた正方形で大きく表示する.
 	const float PosY = GetCountdownAreaTop(Slot) + TOP_ROW_HEIGHT + ROW_GAP;
-	m_pCountdownDigit->SetPatternNo(static_cast<SHORT>(Digit), 0);
+	m_pCountdownDigit->SetPatternNo(0,static_cast<SHORT>(Digit));
 	m_pCountdownDigit->SetPosition(D3DXVECTOR3(Slot.ScreenPos.x - DIGIT_SIZE * 0.5f, PosY, 0.f));
 	m_pCountdownDigit->SetScale(D3DXVECTOR3(DIGIT_SIZE, DIGIT_SIZE, 0.f));
 	m_pCountdownDigit->SetAlpha(1.f);

@@ -701,7 +701,7 @@ void CResultUI::DrawNumber(int Score, const D3DXVECTOR3& Pos)
     {
         Number_Img->SetPosition(D3DXVECTOR3(Pos.x + NUMBER_SIZE_W * i, Pos.y, 0.f));
         Number_Img->SetScale(D3DXVECTOR3(NUMBER_SIZE_W, NUMBER_SIZE_H, 0.f));
-        Number_Img->SetPatternNo(static_cast<SHORT>(S / M), 0);
+        Number_Img->SetPatternNo(0, static_cast<SHORT>(S / M));
         Number_Img->Render();
 
         S -= (S / M) * M;
@@ -711,7 +711,7 @@ void CResultUI::DrawNumber(int Score, const D3DXVECTOR3& Pos)
     //点.
     Number_Img->SetPosition(D3DXVECTOR3(Pos.x + NUMBER_SIZE_W * 3, Pos.y, 0.f));
     Number_Img->SetScale(D3DXVECTOR3(NUMBER_SIZE_W, NUMBER_SIZE_H, 0.f));
-    Number_Img->SetPatternNo(10, 0);
+    Number_Img->SetPatternNo(0, 1);
     Number_Img->Render();
 }
 
