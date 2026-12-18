@@ -49,6 +49,7 @@ void CIngredients::SetIngredients(IngredientsSetting* pIngredientsSetting,int i)
 	EffC1 = 0;
 
 	isappear = true;
+	isHafeBoiled = false;
 }
 
 void CIngredients::IsCollecting()
@@ -134,13 +135,21 @@ void CIngredients::Update()
 		if (isBoiled == false) {
 
 			m_Boiledc++;
-			if (m_Boiledc > m_BoiledcMAX) {
-				::EsHandle handle = -1;
-				handle = Effect::Play(EFE::KANSEI, m_Position);
-				Effect::SetScale(handle, D3DXVECTOR3(m_Scale.x * 0.15f, m_Scale.y * 0.15f, m_Scale.z * 0.15f));
-				isBoiled = true;
+			if (m_Boiledc > m_BoiledcMAX / 2&&!isHafeBoiled) {
+				isHafeBoiled = true;
+				SoundHandleX H = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Completion);
+				XAudio2::GetInstance()->SetSoundVolume(H, 0.5f);
 			}
 
+				if (m_Boiledc > m_BoiledcMAX) {
+					::EsHandle handle = -1;
+					handle = Effect::Play(EFE::KANSEI, m_Position);
+					Effect::SetScale(handle, D3DXVECTOR3(m_Scale.x * 0.15f, m_Scale.y * 0.15f, m_Scale.z * 0.15f));
+					isBoiled = true;
+					SoundHandleX H = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Completion);
+					XAudio2::GetInstance()->SetSoundVolume(H, 1.5f);
+				}
+			
 		}
 		else {
 			EffC1--;
@@ -175,9 +184,9 @@ void CIngredients::Draw(D3DXMATRIX& View, D3DXMATRIX& Proj, LIGHT& Light, CAMERA
 	m_pMesh->SetScale(m_Scale);
 
 	m_pMesh->SetEnableOutline(false);
-
+	
 	//m_pMesh->SetLightCOLOR256({ 247,121,60 });
-	if (m_Boiledc > m_BoiledcMAX/2) {
+	if (isHafeBoiled) {
 		D3DXVECTOR3 Coler= { 227,171,150 };
 		m_pMesh->SetLightCOLOR256(Coler);
 		if (IngredientsNo == Ingredients::KANI || IngredientsNo == Ingredients::ROBUSTER) {
