@@ -512,6 +512,6 @@ void CWinnerResultUI::DrawNumber(int Score, float PosX, float PosY, float W, flo
 
 	//点.
 	Number_Img->SetPosition(D3DXVECTOR3(X, PosY, 0.f));
-	Number_Img->SetPatternNo(0, 1);
+	Number_Img->SetPatternNo(1, 0);
 	Number_Img->Render();
 }
