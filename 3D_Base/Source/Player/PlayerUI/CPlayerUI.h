@@ -13,6 +13,10 @@ public:
 	CPlayerUI();
 	~CPlayerUI();
 	
+	void reset() {
+		NowScore = 0;
+		BIGTIME = 0;
+	}
 	void SetPlayerNo(int No) { PlayerNo = No; }
 	void Draw(int Score, int status);
 	D3DXVECTOR2 GetPosition() { return m_Position; }

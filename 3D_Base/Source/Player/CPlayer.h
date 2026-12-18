@@ -83,6 +83,7 @@ public:
 		m_Position = { 0.f, 0.f, 0.f };
 		m_OldPosition = { 0.f, 0.f, 0.f };
 		m_CousorPosition = { 0.f, 0.f, 0.f };
+		P_UI->reset();
 	}
 
 	void SetIngredientsGetEffectManager(IngredientsGetEffectManager* IngredientsGetEffectManager) {
