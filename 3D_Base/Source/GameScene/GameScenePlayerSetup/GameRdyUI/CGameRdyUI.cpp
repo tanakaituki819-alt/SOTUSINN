@@ -49,7 +49,7 @@ namespace {
 	};
 
 	//全員準備完了
-	const SpriteLayout ALL_READY_LAYOUT = { { -150.f, 250.f, 0.f },{ 1550.f, 450.f, 0.f },{ 0.f, 0.f, -0.08f }, 0 };
+	const SpriteLayout ALL_READY_LAYOUT = { { -150.f, 150.f, 0.f },{ 1550.f, 450.f, 0.f },{ 0.f, 0.f, -0.08f }, 0 };
 
 	//動き・操作
 	constexpr int	SELECT_COOLDOWN_FRAME = 16;	//選択を切り替えたあと、次に切り替えられるまでのフレーム.
