@@ -230,7 +230,7 @@ void CButtonMashBattleUI::UpdateSlot(BattleSlot& Slot)
 		if (!pInput) continue;
 
 		//Bボタンが押された瞬間だけを1回としてカウントする.
-		if (pInput->IsDown(CXInput::B, true))
+		if (pInput->IsDown(CXInput::RB, true)|| pInput->IsDown(CXInput::LB, true))
 		{
 			Slot.MashCount[i]++;
 		}

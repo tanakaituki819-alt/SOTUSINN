@@ -12,7 +12,7 @@ class CButtonMashBattleUI
 public:
 	static const int GAUGE_MAX = 4;				//プレイヤーの最大数.
 	static const int BATTLE_SLOT_MAX = 2;		//同時に進行できる対決の組数.
-	static const int MASH_GOAL = 10;			//この回数を先に連打したプレイヤーが即座に勝利する.
+	static const int MASH_GOAL = 20;			//この回数を先に連打したプレイヤーが即座に勝利する.
 	static const int BATTLE_TIME_LIMIT = 180;	//連打対決本編の制限時間.
 
 	static const int COUNTDOWN_STEP_FRAMES = 30;	//カウントダウンの数字1つ分の表示フレーム数.
