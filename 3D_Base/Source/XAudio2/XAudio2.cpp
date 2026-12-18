@@ -1512,12 +1512,9 @@ void XAudio2::SELoad()
     SEdata.push_back({ static_cast<int>(SEList::ChopsticksHit), _T("Data\\Sound\\SE\\ChopsticksHit.mp3") });
     SEdata.push_back({ static_cast<int>(SEList::SelectChange),  _T("Data\\Sound\\SE\\SelectChange.mp3")  });
     SEdata.push_back({ static_cast<int>(SEList::AllrdyCutin),   _T("Data\\Sound\\SE\\AllrdyCutin.mp3")   });
-    SEdata.push_back({ static_cast<int>(SEList::Volt),          _T("Data\\Sound\\SE\\Volt.mp3")          });
-    SEdata.push_back({ static_cast<int>(SEList::Completion),    _T("Data\\Sound\\SE\\金属タイトル表示2.mp3") });
 
     SEdata.push_back({ static_cast<int>(SEList::ChopsticksHit2),_T("Data\\Sound\\SE\\Start.mp3") });
     SEdata.push_back({ static_cast<int>(SEList::Husuma),        _T("Data\\Sound\\SE\\tyaran.mp3") });
-
 	SEdata.push_back({ static_cast<int>(SEList::Start),         _T("Data\\Sound\\SE\\Start.mp3")});
     SEdata.push_back({ static_cast<int>(SEList::Volt),          _T("Data\\Sound\\SE\\Volt.mp3")           });
     SEdata.push_back({ static_cast<int>(SEList::Completion),          _T("Data\\Sound\\SE\\金属タイトル表示2.mp3") });
