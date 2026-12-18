@@ -94,11 +94,10 @@ void CTitleChopsticks::UpdateHitStop()
 	}
 }
 
-//お箸を動かし、衝突と次の組への切り替えを判定する.
+//お箸を動かし衝突と次の組への切り替えを判定する.
 void CTitleChopsticks::UpdateMove()
 {
-	m_MoveDist += m_MoveSpeed;	//先に動かしてから、位置に反映する(1フレーム遅れを防ぐ).
-
+	m_MoveDist += m_MoveSpeed;	//先に動かしてから位置に反映する.
 	//中心へ向かう.
 	if (m_AttackMoveNow) {
 		//中心へ向かっている途中.
@@ -148,13 +147,13 @@ void CTitleChopsticks::PlayHitEffect()
 bool CTitleChopsticks::IsActive(int index) const
 {
 	if (m_Phase == Phase::Final) return true;	//最終段階は4本とも動く.
-	return CHOPSTICK_DEFS[index].pairIndex == static_cast<int>(m_Phase);	//FirstPair=0、SecondPair=1.
+	return CHOPSTICK_DEFS[index].pairIndex == static_cast<int>(m_Phase);	
 }
 
 //ぶつかる位置までの移動量(X方向).
 float CTitleChopsticks::GetImpactDist() const
 {
-	return m_BasePos.x - CONTACT_GAP_X;	//BasePos から求めるので、設定値どうしが食い違わない.
+	return m_BasePos.x - CONTACT_GAP_X;	
 }
 
 //移動量から、お箸の位置を決める.

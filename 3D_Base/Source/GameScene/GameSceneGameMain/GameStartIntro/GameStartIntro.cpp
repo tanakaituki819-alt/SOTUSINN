@@ -7,6 +7,7 @@ GameStartIntro::GameStartIntro()
 	OSAKINIITADAKIMASU= CSpM::GetSprite2D(CSpMLstiImg::Img_TitleText);
 	OSAKINIITADAKIMASU->SetPatternNo(0,0);
 	OSAKINIITADAKIMASU->SetScale({0,0,0});
+
 }
 
 GameStartIntro::~GameStartIntro()
@@ -57,8 +58,9 @@ void GameStartIntro::Update()
 		UpS += 0.3;
 		R_Position.y -= UpS;
 		if (R_Position.y+ WND_H - offSetY * 2<0) {
+			SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Start, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+			XAudio2::GetInstance()->SetSoundVolume(SEHandle, 5.f);
 			m_steat = steat::END;
-
 		}
 		break;
 	case GameStartIntro::steat::END:

@@ -113,6 +113,9 @@ public:
 		Volt,			//電気の音.
 		Completion,		//食材の完成
 		ScoreAcquisition,//スコア獲得音
+		ChopsticksHit2,	//お箸同士の衝突音2.
+		Husuma,			//襖の開閉音.
+		Start,			//ゲームスタート音.
 		MAX,
 	};
 	static XAudio2* GetInstance()

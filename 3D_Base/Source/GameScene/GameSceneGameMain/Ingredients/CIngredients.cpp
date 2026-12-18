@@ -204,7 +204,7 @@ void CIngredients::Draw(D3DXMATRIX& View, D3DXMATRIX& Proj, LIGHT& Light, CAMERA
 				m_pMesh->SetLightCOLOR256(Coler);
 			}
 			if (IngredientsNo == Ingredients::UINNER) {
-				Coler = { 200,10,7 };
+				Coler = { 150, 50, 40 };
 				m_pMesh->SetLightCOLOR256(Coler);
 			}
 		}
