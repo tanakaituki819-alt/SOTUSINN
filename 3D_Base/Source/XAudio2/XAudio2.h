@@ -115,6 +115,7 @@ public:
 		ChopsticksHit2,	//お箸同士の衝突音2.
 		Husuma,			//襖の開閉音.
 		Start,			//ゲームスタート音.
+		Collecting,		//食材を回収する音.
 		MAX,
 	};
 	static XAudio2* GetInstance()

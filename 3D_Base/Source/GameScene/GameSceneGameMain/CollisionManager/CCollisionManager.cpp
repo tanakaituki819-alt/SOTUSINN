@@ -137,6 +137,8 @@ void CCollisionManager::ResolvePendingClaim(PendingClaim& Claim)
 	//2人以上いれば連打対決を開始する.
 	//空いているスロットが無い場合は今回は開始せず、具材は未確保のまま次フレーム以降で再判定させる.
 	if (m_pButtonMashBattleUI && m_pButtonMashBattleUI->CanStartBattle()) {
+		SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::ChopsticksHit2, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+		XAudio2::GetInstance()->SetSoundVolume(SEHandle, 2.5f);
 		m_pButtonMashBattleUI->StartBattle(Claim.pTarget, Claim.Touchers, Claim.TouchCount);
 		Claim.pTarget->IsCollecting();		//決着がつくまで他のプレイヤーが横取りできないようにする.
 	}

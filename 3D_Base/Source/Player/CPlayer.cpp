@@ -88,8 +88,10 @@ void CPlayer::Update()
 		m_Position = ENDPos;
 		//回収中じゃないかつマヒ中でないかつ連打対決中でないなら.
 		if (!m_IsCollecting && !m_IsParalysis && !m_IsMashBattle) {
-			if (MyController->IsDown(CXInput::A, false)) {
+			if (MyController->IsDown(CXInput::A, true)) {
 				m_IsCollecting = true;	//回収中へ.
+				SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Collecting, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+				XAudio2::GetInstance()->SetSoundVolume(SEHandle, 25.f);
 			}
 		}
 		//お箸を下ろす処理.
@@ -204,11 +206,11 @@ void CPlayer::UpdateLowerChopsticks()
 {
 	if (m_pIngredients != nullptr) return;			//具材をつかんだら持ち上げる処理.
 	if (!m_IsCollecting || m_IsMashBattle) return;	//回収中でない、または連打対決中なら何もしない.
-
 	++m_Collectingtime;
 	//一定時間下ろしても何もつかめなければ回収をやめる.
 	if (m_Collectingtime > LOWER_FRAME) {
 		m_IsCollecting = false;
+		m_CollectingSE = false;
 		m_Collectingtime = 0;
 		return;
 	}

@@ -107,6 +107,7 @@ private:
 	CPlayerUI* P_UI;									//プレイヤーUI.
 	int						PlayerNo;					//プレイヤーNo.
 	bool					m_IsCollecting = false;		//今回収中かどうか.
+	bool					m_CollectingSE = false;		//今回収中のSEが再生中かどうか.
 	int						m_Collectingtime = 0;		//お箸を下ろし始めてからの経過フレーム.
 	bool					m_IsConnected = false;		//コントローラー接続中か判定.
 	bool					m_IsMashBattle = false;		//連打対決中かどうか.
