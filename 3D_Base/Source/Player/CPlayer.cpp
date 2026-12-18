@@ -91,7 +91,7 @@ void CPlayer::Update()
 			if (MyController->IsDown(CXInput::A, true)) {
 				m_IsCollecting = true;	//回収中へ.
 				SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Collecting, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
-				XAudio2::GetInstance()->SetSoundVolume(SEHandle, 25.f);
+				XAudio2::GetInstance()->SetSoundVolume(SEHandle,10.f);
 			}
 		}
 		//お箸を下ろす処理.
