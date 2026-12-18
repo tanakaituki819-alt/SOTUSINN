@@ -91,4 +91,5 @@ protected:
 	 enCharStatus Status;
 	 bool isappear=true;//見える
 	 bool RareIngredients;	//レア食材かどうか
+	 bool isHafeBoiled = false;	//半分煮えたかどうか
 };

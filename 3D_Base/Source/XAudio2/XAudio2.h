@@ -111,7 +111,7 @@ public:
 		SelectChange,	//セレクトチェンジ.
 		AllrdyCutin,	//全員が準備完了になった時のカットインSE.
 		Volt,			//電気の音.
-
+		Completion,		//食材の完成
 		MAX,
 	};
 	static XAudio2* GetInstance()
