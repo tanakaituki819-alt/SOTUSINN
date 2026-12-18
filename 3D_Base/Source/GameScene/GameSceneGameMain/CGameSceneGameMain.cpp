@@ -54,9 +54,9 @@ CGameSceneGameMain::CGameSceneGameMain(HWND Hwnd, CDirectX9* Dx9, CDirectX11* Dx
 	m_pCollisionManager->SetIngredients(*m_pCIngredientsM);		//具材マネージャーセット
 
 	SoundHandleX BGMHandle = XAudio2::GetInstance()->BGMPlayHandle(XAudio2::BGMList::GameMain);
-	XAudio2::GetInstance()->SetSoundVolume(BGMHandle, 0.7f);
+	XAudio2::GetInstance()->SetSoundVolume(BGMHandle, 1.5f);
 	SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Boiling, XAudio2::SubmixTargetType::Reverb, true);	//沸騰音をループ再生.
-	XAudio2::GetInstance()->SetSoundVolume(SEHandle, 1.5f);
+	XAudio2::GetInstance()->SetSoundVolume(SEHandle, 2.f);
 
 	m_pGameEndText = CSpriteManager::GetSprite2D(CSpriteManager::enImagList::Img_TitleText2);
 	m_pGameEndText->SetPatternNo(0, 3);
