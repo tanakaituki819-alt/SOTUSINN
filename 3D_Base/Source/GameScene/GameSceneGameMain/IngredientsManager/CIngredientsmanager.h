@@ -8,10 +8,12 @@
 class CIngredientsmanager
 {
 private:
-	std::string filePath = "Data/YASAIDate.Date";
+	static inline const std::string filePath = "Data/YASAIDate.Date";	//食材の設定ファイルのパス
 	static constexpr float GuaranteedMinimumRareInterval = 15.0f*60.0f;	//最低保証レア食材が出るまでの間隔時間
 
 public:
+	//食材の設定ファイルのパスを取得.
+	static const std::string& GetFilePath() { return filePath; }
 	CIngredientsmanager();
 	~CIngredientsmanager();
 	void Update();

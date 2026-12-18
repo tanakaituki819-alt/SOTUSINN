@@ -1,5 +1,6 @@
 #pragma once
 #include "SpriteManager/CSpriteManager.h"
+#include "GameScene/GameSceneGameMain/Ingredients/CIngredients.h"
 
 /************************************************************
 *	リザルト画面でお気に入り食材を表示するクラス.
@@ -36,7 +37,10 @@ private:
 	};
 
 	//お気に入り食材のメッシュとサイズを設定する.
-	void SetupFood(int PlayerIndex);
+	void SetupFood(int PlayerIndex, const nlohmann::json& SettingData);
+	//食材の設定ファイルから大きさと向きを取り出す.
+	static void LoadIngredientTransform(const nlohmann::json& SettingData, Ingredients No,
+		D3DXVECTOR3* pSize, D3DXVECTOR3* pRotDeg);
 
 private:
 	SFoodView	m_Food[PLAYER_MAX];
@@ -44,4 +48,5 @@ private:
 	D3DXMATRIX	m_mView;		//ビュー行列.
 	D3DXMATRIX	m_mProj;		//射影行列.
 	LIGHT		m_Light;		//ライト情報.
+	D3DXVECTOR3	m_CameraPos;	//カメラの位置.
 };
