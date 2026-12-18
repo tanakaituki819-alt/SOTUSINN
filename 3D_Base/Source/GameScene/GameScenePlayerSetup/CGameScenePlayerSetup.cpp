@@ -91,6 +91,8 @@ void CGameScenePlayerSetup::ChangeToGameMain()
 {
 	m_IsSceneChanging = true;
 	SenenChang(enScene::GameMain, CSceneChange::TransitionType::FUSUMA, 60, 60);
+	SoundHandleX SEHandle = XAudio2::GetInstance()->SEPlayHandle(XAudio2::SEList::Husuma, XAudio2::SubmixTargetType::Default, false);	//沸騰音をループ再生.
+	XAudio2::GetInstance()->SetSoundVolume(SEHandle, 3.f);
 	XAudio2::GetInstance()->AllStopBGM();
 	RemoveDisconnectedPlayers();	//参加しないプレイヤーは、ゲームメインに持ち込まない.
 }

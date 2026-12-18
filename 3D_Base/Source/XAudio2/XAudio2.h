@@ -112,6 +112,9 @@ public:
 		AllrdyCutin,	//全員が準備完了になった時のカットインSE.
 		Volt,			//電気の音.
 		Completion,		//食材の完成
+		ChopsticksHit2,	//お箸同士の衝突音2.
+		Husuma,			//襖の開閉音.
+		Start,			//ゲームスタート音.
 		MAX,
 	};
 	static XAudio2* GetInstance()
