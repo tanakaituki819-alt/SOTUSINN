@@ -187,6 +187,13 @@ void CGameSceneGameMain::Update()
 	//ゲームタイマーが0秒になった.
 	if (m_pTimer->GetTimu() <= 0) {
 		m_EndTimer++;	//強制終了タイマーを増加する.
+
+		for (int i = 0;i < PlayerMax;i++) {
+			if (m_pPlayer[i] != nullptr) {
+				m_pPlayer[i]->EndTimer();
+			}
+		}
+
 	}
 
 	////エフェクト制御

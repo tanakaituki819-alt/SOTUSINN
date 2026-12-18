@@ -16,6 +16,7 @@ public:
 	void reset() {
 		NowScore = 0;
 		BIGTIME = 0;
+		EndTimer = false;
 	}
 	void SetPlayerNo(int No) { PlayerNo = No; }
 	void Draw(int Score, int status);
@@ -23,6 +24,7 @@ public:
 	float GetUIW() { return UIW; }
 	float GetUIH() { return UIH; }
 	void addScore() { if (BIGTIME==0) { BIGTIME = MBIGTIME; } }
+	void Endtimer() { EndTimer = true; }
 private:
 	CUIObject* Playericon;
 	CUIObject* PlayerBackground;
@@ -32,5 +34,6 @@ private:
 	D3DXVECTOR2 m_Position;
 	 float NowScore=0;
 	 float BIGTIME = 0;
+	 bool EndTimer = false;
 };
 
