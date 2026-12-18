@@ -1514,6 +1514,8 @@ void XAudio2::SELoad()
     SEdata.push_back({ static_cast<int>(SEList::AllrdyCutin),   _T("Data\\Sound\\SE\\AllrdyCutin.mp3")   });
     SEdata.push_back({ static_cast<int>(SEList::Volt),          _T("Data\\Sound\\SE\\Volt.mp3")           });
     SEdata.push_back({ static_cast<int>(SEList::Completion),          _T("Data\\Sound\\SE\\金属タイトル表示2.mp3") });
+    SEdata.push_back({ static_cast<int>(SEList::ScoreAcquisition),          _T("Data\\Sound\\SE\\Cash_Register-Drawer02-1(Low).mp3") });
+
     
     //SEdata.push_back();
 

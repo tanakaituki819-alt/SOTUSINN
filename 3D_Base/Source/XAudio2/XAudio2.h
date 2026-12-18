@@ -112,6 +112,7 @@ public:
 		AllrdyCutin,	//全員が準備完了になった時のカットインSE.
 		Volt,			//電気の音.
 		Completion,		//食材の完成
+		ScoreAcquisition,//スコア獲得音
 		MAX,
 	};
 	static XAudio2* GetInstance()
